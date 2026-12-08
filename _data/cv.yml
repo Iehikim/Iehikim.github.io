@@ -113,6 +113,10 @@ talks:
   - title: "Combinatorial optimization problems in reverse supply chains for end-of-life products"
     event: "ECO2 Research Project Presentation Day, KTH Royal Institute of Technology, Stockholm"
 
+session_chair:
+  - event: "APIEMS 2026"
+    detail: "Asia Pacific Industrial Engineering and Management Systems Conference, BPEX, Busan"
+
 reviewer:
   - name: "Computers & Industrial Engineering"
     url: "https://www.sciencedirect.com/journal/computers-and-industrial-engineering"
