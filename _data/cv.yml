@@ -108,6 +108,8 @@ awards:
     org: "Kyungsung University"
 
 talks:
+  - title: "Combinatorial optimization problems in circular reverse supply chains for end-of-life products: Research results and future directions"
+    event: "Invited seminar, Department of Industrial Engineering, Seoul National University, Seoul"
   - title: "Combinatorial optimization problems in reverse supply chains for end-of-life products"
     event: "ECO2 Research Project Presentation Day, KTH Royal Institute of Technology, Stockholm"
 
