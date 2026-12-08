@@ -152,6 +152,17 @@ redirect_from:
       </li>
       {% endfor %}
     </ul>
+    {% if cv.session_chair %}
+    <h3 class="subhead">Session chair</h3>
+    <ul class="stack-list">
+      {% for c in cv.session_chair %}
+      <li>
+        <h3>{{ c.event }}</h3>
+        <p class="meta">{{ c.detail }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     <h3 class="subhead">Reviewer for {{ cv.reviewer.size }} journals</h3>
     <ul class="columns-2">
       {% for j in cv.reviewer %}<li>{% if j.url %}<a href="{{ j.url }}">{{ j.name }}</a>{% else %}{{ j.name }}{% endif %}</li>{% endfor %}
