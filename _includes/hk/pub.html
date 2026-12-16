@@ -13,6 +13,7 @@
     <h3 class="pub-title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% elsif p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% elsif p.pdf %}<a href="{{ p.pdf }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
     {% if p.authors %}<p class="pub-authors">{{ p.authors | replace: 'Kim, H.-I.', '<strong class="me">Kim, H.-I.</strong>' }}</p>{% endif %}
     {% if p.venue %}<p class="pub-where"><em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}{% if p.status %}. <span class="pub-status">{{ p.status }}</span>{% endif %}</p>{% elsif p.status %}<p class="pub-where"><span class="pub-status">{{ p.status }}</span></p>{% endif %}
+    {% if p.collab %}<p class="pub-where pub-collab">{{ p.collab }}</p>{% endif %}
     {% if v.jcr and include.plain == nil %}
     {% comment %} JCR of the publication year; newer papers and papers under review use the latest JCR. {% endcomment %}
     {% assign jy = site.data.venues.jcr_latest | append: '' %}

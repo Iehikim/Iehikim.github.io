@@ -8,6 +8,7 @@
 #                | under-review | working
 #   venue_short: short label shown in the left column (e.g. EJOR, IJPR)
 #   status     : free text shown for under-review and working papers
+#   collab     : optional line naming the collaborating groups (working papers)
 #   doi        : DOI only (without https://doi.org/)
 #   url        : full-text link if different from the DOI page
 #   pdf        : direct PDF link
@@ -398,16 +399,17 @@
 # ---- Working papers -------------------------------------------------------
 - group: working
   title: "Genetic programming based imitation learning with Monte Carlo tree search for multi-objective dynamic hybrid flow shop scheduling with reworks under overlapped queue time limits and preventive maintenance activities"
-  status: "In preparation"
+  status: "Working paper"
 
 - group: working
   title: "Priority rule based scheduling for flow-shop-type remanufacturing systems with component commonality and matching requirements"
-  status: "In preparation"
+  status: "Working paper"
 
 - group: working
   title: "Decomposition based matheuristic algorithms for system-level configuration selection in reconfigurable multi-part flow lines with non-identical parallel machines at each stage and operation lot splitting"
-  status: "In preparation"
+  status: "Working paper"
 
 - group: working
   title: "Capacitated disassembly leveling and lot-sizing for products with quality-dependent end-of-life options and environmental constraints"
   status: "In preparation"
+  collab: "Collaboration between the Department of Engineering Mechanics, KTH Royal Institute of Technology, and the Department of Industrial Engineering, Hanyang University"
