@@ -20,12 +20,14 @@
 # ---- Under review ---------------------------------------------------------
 - group: under-review
   title: "A genetic programming based variable neighborhood search algorithm for hybrid flow shop scheduling with reworks under overlapped queue time limits"
+  authors: "Kim, H.-I., and Lee, D.-H."
   venue: "Swarm and Evolutionary Computation"
   venue_short: "SWEVO"
   status: "Resubmitted after 3rd revision"
 
 - group: under-review
   title: "Disassembly leveling and lot-sizing for end-of-life products with uncertain component yields: Mathematical models and solution algorithms"
+  authors: "Kim, H.-I., Lee, K.-M., Lee, M.-S., Kang, J.-H., and Lee, D.-H."
   venue: "International Journal of Production Research"
   venue_short: "IJPR"
   status: "Under review"
@@ -399,17 +401,21 @@
 # ---- Working papers -------------------------------------------------------
 - group: working
   title: "Genetic programming based imitation learning with Monte Carlo tree search for multi-objective dynamic hybrid flow shop scheduling with reworks under overlapped queue time limits and preventive maintenance activities"
+  authors: "Kim, H.-I., and Lee, D.-H."
   status: "Working paper"
 
 - group: working
   title: "Priority rule based scheduling for flow-shop-type remanufacturing systems with component commonality and matching requirements"
+  authors: "Kim, H.-I., Bai, C., Shim, H.-A., and Lee, D.-H."
   status: "Working paper"
 
 - group: working
   title: "Decomposition based matheuristic algorithms for system-level configuration selection in reconfigurable multi-part flow lines with non-identical parallel machines at each stage and operation lot splitting"
+  authors: "Kim, H.-I., and Lee, D.-H."
   status: "Working paper"
 
 - group: working
   title: "Capacitated disassembly leveling and lot-sizing for products with quality-dependent end-of-life options and environmental constraints"
+  authors: "Kim, H.-I., O'Reilly, C., Larsson, J., and Lee, D.-H."
   status: "In preparation"
   collab: "Collaboration between the Department of Engineering Mechanics, KTH Royal Institute of Technology, and the Department of Industrial Engineering, Hanyang University"
