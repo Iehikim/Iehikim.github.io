@@ -51,7 +51,7 @@ atom_feed:
 
 # Visitor counter on the home page: the address of the Cloudflare Worker in counter/
 # (e.g. "https://iehikim-visitors.<name>.workers.dev"); empty keeps the counter hidden
-visitors_api             : ""
+visitors_api             : "https://iehikim-visitors.gusdlfe.workers.dev"
 
 # SEO Related
 google_site_verification :
