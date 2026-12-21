@@ -37,6 +37,31 @@ redirect_from:
         <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
         <li><a href="{{ '/files/CV-HIK.pdf' | relative_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i>CV (PDF)</a></li>
       </ul>
+      <section class="visitors" id="visitors" aria-labelledby="visitors-title" data-api="{{ site.visitors_api }}" data-flags="{{ '/assets/flags/4x3/' | relative_url }}" data-top="3" hidden>
+        <div class="vc-head">
+          <h2 class="vc-title" id="visitors-title">Visitors</h2>
+          <span class="vc-since" data-vc="since"></span>
+        </div>
+        <div class="vc-body">
+          <dl class="vc-stats">
+            <div class="vc-stat"><dt><span class="vc-key" aria-hidden="true"></span>Today</dt><dd data-vc="today"></dd></div>
+            <div class="vc-stat"><dt>Total</dt><dd data-vc="total"></dd></div>
+          </dl>
+          <figure class="vc-trend">
+            <div class="vc-bars" role="img" tabindex="0" aria-label="Daily visitors over the last 30 days"></div>
+            <figcaption class="vc-axis" aria-hidden="true"><span data-vc="axis-left"></span><span data-vc="axis-right"></span></figcaption>
+          </figure>
+          <div class="vc-where">
+            <ul class="vc-countries" aria-label="Countries with the most visitors"></ul>
+            <p class="vc-more" data-vc="more" hidden></p>
+          </div>
+        </div>
+        <table class="sr-only" data-vc="table">
+          <caption>Daily visitors</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Visitors</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
     </div>
   </div>
 </section>
@@ -188,3 +213,5 @@ redirect_from:
     </ul>
   </div>
 </section>
+
+{% if site.visitors_api != "" %}<script src="{{ '/assets/js/visitors.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>{% endif %}

@@ -49,6 +49,10 @@ staticman:
 atom_feed:
   path                   : # blank (default) uses feed.xml
 
+# Visitor counter on the home page: the address of the Cloudflare Worker in counter/
+# (e.g. "https://iehikim-visitors.<name>.workers.dev"); empty keeps the counter hidden
+visitors_api             : ""
+
 # SEO Related
 google_site_verification :
 bing_site_verification   :
@@ -123,6 +127,7 @@ include:
   - _pages
   - files
 exclude:
+  - counter
   - CHANGELOG.md
   - CONTRIBUTING.md
   - README.md

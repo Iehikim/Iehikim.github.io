@@ -1,2 +1,3 @@
 _site/
-
+counter/node_modules/
+counter/.wrangler/

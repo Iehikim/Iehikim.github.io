@@ -1,0 +1,12 @@
+{
+  "name": "iehikim-visitors",
+  "private": true,
+  "description": "Daily visitor counter for iehikim.github.io (Cloudflare Worker + Durable Object)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
