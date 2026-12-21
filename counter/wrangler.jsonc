@@ -1,0 +1,19 @@
+// Visitor counter for https://iehikim.github.io (see README.md).
+// The Worker name must match the name of the Worker in the Cloudflare dashboard.
+{
+  "name": "iehikim-visitors",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    // the only page origin whose visits are counted
+    "SITE_ORIGIN": "https://iehikim.github.io",
+    // calendar days start at midnight in this time zone
+    "TIME_ZONE": "Europe/Stockholm"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "VisitorCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitorCounter"] }]
+}
