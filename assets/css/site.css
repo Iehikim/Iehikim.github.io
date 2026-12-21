@@ -282,15 +282,17 @@ strong { font-weight: 600; color: var(--ink); }
   display: grid;
   grid-template-columns: var(--gutter) minmax(0, 1fr);
   grid-template-areas:
-    "photo text"
-    "card  text";
-  grid-template-rows: auto 1fr;
+    "photo  text"
+    "card   text"
+    "visits text";
+  grid-template-rows: auto auto 1fr;
   column-gap: var(--gap);
   row-gap: 20px;
   align-items: start;
 }
 .hero-photo { grid-area: photo; }
 .hero-card  { grid-area: card; }
+.hero-visits { grid-area: visits; }
 .hero-text  { grid-area: text; }
 
 .hero-card {
@@ -301,6 +303,25 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .hero-card p { margin: 0 0 8px; }
 .card-affil { color: var(--ink); font-weight: 500; }
+
+/* Visitor counter under the address: our own heading, Flag Counter's image without its label or border */
+.hero-visits {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  line-height: 1.5;
+}
+.visits-title { margin: 0; font-size: 0.84rem; font-weight: 500; color: var(--ink); }
+.visits-note  { margin: 0 0 10px; font-size: 0.78rem; color: var(--muted); }
+.visits-map {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: -6px;            /* the counter image has a 6px inner margin; this lines its flags up with the text */
+  line-height: 0;
+  border-radius: 4px;
+}
+.visits-map img { display: block; max-width: 100%; height: auto; }
+.visits-map:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .link-row {
   display: flex;
   flex-wrap: wrap;
@@ -975,11 +996,12 @@ html:not(.js) .filter-bar { display: none; }
   .hero { padding-top: 36px; }
   .hero-grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "photo" "text" "card";
+    grid-template-areas: "photo" "text" "card" "visits";
     grid-template-rows: auto;
     row-gap: 22px;
   }
   .hero-card { padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+  .hero-visits { padding-top: 18px; }
   .hero-photo { width: 132px; margin: 0; border-radius: 12px; }
   .hero-name { font-size: 1.75rem; }
 
