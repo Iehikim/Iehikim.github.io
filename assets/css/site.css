@@ -455,6 +455,10 @@ strong { font-weight: 600; color: var(--ink); }
   color: var(--ink);
   font-size: 1.08rem;
   font-weight: 600;
+  text-wrap: balance;           /* narrow screens: even lines, no single word left over */
+}
+@media (min-width: 1080px) {
+  .hero-role { white-space: nowrap; }   /* one line where the column has room for it */
 }
 .hero-role .place { color: var(--muted); }
 
