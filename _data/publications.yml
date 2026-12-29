@@ -417,5 +417,10 @@
 - group: working
   title: "Capacitated disassembly leveling and lot-sizing for products with quality-dependent end-of-life options and environmental constraints"
   authors: "Kim, H.-I., O'Reilly, C., Larsson, J., and Lee, D.-H."
-  status: "In preparation"
+  status: "Working paper"
   collab: "Collaboration between the Department of Engineering Mechanics, KTH Royal Institute of Technology, and the Department of Industrial Engineering, Hanyang University"
+
+- group: working
+  title: "Integrated configuration selection and scheduling algorithms for reconfigurable multi-part flow lines with controllable processing times"
+  authors: "Kim, H.-I., Lee, J.-Y., and Lee, D.-H."
+  status: "In preparation"
