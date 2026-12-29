@@ -53,6 +53,10 @@ atom_feed:
 # (e.g. "https://iehikim-visitors.<name>.workers.dev"); empty keeps the counter hidden
 visitors_api             : "https://iehikim-visitors.gusdlfe.workers.dev"
 
+# The footer's "Last updated" is the month of the latest build. To name a coming month ahead
+# of time, as on the CV, put it here (YYYY-MM); once that month is here the build date takes over.
+updated_ahead            : "2027-01"
+
 # SEO Related
 google_site_verification :
 bing_site_verification   :
