@@ -1,6 +1,9 @@
+{% assign built = site.time | date: '%Y%m' | plus: 0 %}
+{% assign ahead = site.updated_ahead | replace: '-', '' | plus: 0 %}
+{% if ahead > built %}{% assign updated = site.updated_ahead | append: '-01' %}{% else %}{% assign updated = site.time %}{% endif %}
 <footer class="site-footer">
   <div class="wrap footer-base">
-    <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Last updated {{ site.time | date: '%B %Y' }}.</p>
+    <p>&copy; {{ updated | date: '%Y' }} {{ site.title }}. Last updated {{ updated | date: '%B %Y' }}.</p>
     <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
   </div>
 </footer>
