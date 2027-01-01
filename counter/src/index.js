@@ -13,7 +13,6 @@
 import { DurableObject } from 'cloudflare:workers';
 
 const DAYS = 30;          // days shown in the daily chart
-const TOP = 8;            // countries returned, largest first
 const BOT = /bot|crawl|spider|slurp|preview|scan|monitor|lighthouse|headless|phantom|python|curl|wget|httpclient|okhttp|go-http|java\/|axios|node-fetch/i;
 
 export default {
@@ -90,7 +89,7 @@ export class VisitorCounter extends DurableObject {
       today: perDay.get(today) || 0,
       total: all.reduce((sum, r) => sum + r.visitors, 0),
       days: window.map((d) => ({ d, v: d < since ? null : perDay.get(d) || 0 })),
-      countries: known.slice(0, TOP).map((r) => ({ c: r.code, v: r.visitors })),
+      countries: known.map((r) => ({ c: r.code, v: r.visitors })),
       countryCount: known.length,
     };
   }
