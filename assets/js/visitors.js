@@ -17,7 +17,7 @@
   var api = (root.getAttribute('data-api') || '').replace(/\/+$/, '');
   if (!api) { return; }
 
-  var TOP = +(root.getAttribute('data-top') || 4);
+  var ROWS = +(root.getAttribute('data-rows') || 5);   // countries on one page
   var flagBase = root.getAttribute('data-flags') || '/assets/flags/4x3/';
   var nf = new Intl.NumberFormat('en-US');
   var regionNames = null;
@@ -141,10 +141,10 @@
       if (to !== null) { e.preventDefault(); show(to); }
     });
 
-    // Countries: ranked bars, largest first
+    // Countries: ranked bars, largest first, ROWS to a page
     var list = $('.vc-countries');
     list.textContent = '';
-    var countries = (Array.isArray(data.countries) ? data.countries : []).slice(0, TOP);
+    var countries = Array.isArray(data.countries) ? data.countries : [];
     var top = countries.length ? countries[0].v : 1;
     var counted = data.total || 0;
     countries.forEach(function (c) {
@@ -164,14 +164,12 @@
       if (counted) { li.title = name + ': ' + visitors(c.v) + ' (' + Math.round((c.v / counted) * 100) + '%)'; }
       list.appendChild(li);
     });
+    list.style.setProperty('--rows', Math.min(ROWS, countries.length) || 1);
     list.hidden = !countries.length;
+    pages(list, countries.length, data.countryCount || countries.length);
 
-    // Start date in the header; the countries not listed, under the list
+    // Start date in the header
     if (data.since) { $('[data-vc="since"]').textContent = 'Since ' + day(data.since, { month: 'short', year: 'numeric' }); }
-    var more = (data.countryCount || countries.length) - countries.length;
-    var moreLine = $('[data-vc="more"]');
-    moreLine.textContent = more > 0 ? nf.format(more) + (more === 1 ? ' more country' : ' more countries') : '';
-    moreLine.hidden = more <= 0;
 
     // The same days as a table, for screen readers
     var body = $('[data-vc="table"] tbody');
@@ -186,5 +184,40 @@
     });
 
     root.hidden = false;
+  }
+
+  // Turn the pages of the country list with the arrow buttons. A swipe on the list works as
+  // well: once it comes to rest, the line under the list catches up.
+  function pages(list, listed, count) {
+    var last = Math.ceil(listed / ROWS) - 1;
+    var prev = $('[data-vc="prev"]');
+    var next = $('[data-vc="next"]');
+    var range = $('[data-vc="range"]');
+    var page = 0;
+    var rest;
+    $('.vc-pager').hidden = last < 1;
+    if (last < 1) { return; }
+
+    function width() { return list.clientWidth + (parseFloat(getComputedStyle(list).columnGap) || 0); }
+    function at(p) {
+      page = Math.min(Math.max(p, 0), last);
+      var from = page * ROWS + 1;
+      var to = Math.min(from + ROWS - 1, listed);
+      range.textContent = nf.format(from) + (to > from ? '\u2013' + nf.format(to) : '') + ' of ' + nf.format(count) + ' countries';
+      prev.setAttribute('aria-disabled', String(page === 0));
+      next.setAttribute('aria-disabled', String(page === last));
+    }
+    function turn(p) {
+      at(p);
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.scrollTo({ left: page * width(), behavior: still ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { turn(page - 1); });
+    next.addEventListener('click', function () { turn(page + 1); });
+    list.addEventListener('scroll', function () {
+      clearTimeout(rest);
+      rest = setTimeout(function () { at(Math.round(list.scrollLeft / width())); }, 120);
+    }, { passive: true });
+    at(0);
   }
 })();

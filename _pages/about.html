@@ -184,7 +184,7 @@ redirect_from:
   </div>
 </section>
 
-<section class="section wrap visitors" id="visitors" aria-labelledby="visitors-title" data-api="{{ site.visitors_api }}" data-flags="{{ '/assets/flags/4x3/' | relative_url }}" data-top="5" hidden>
+<section class="section wrap visitors" id="visitors" aria-labelledby="visitors-title" data-api="{{ site.visitors_api }}" data-flags="{{ '/assets/flags/4x3/' | relative_url }}" data-rows="5" hidden>
   <div class="section-head"><h2 class="section-title" id="visitors-title">Visitors<span class="count" data-vc="since"></span></h2></div>
   <div class="section-body">
     <div class="vc-body">
@@ -198,7 +198,11 @@ redirect_from:
       </figure>
       <div class="vc-where">
         <ul class="vc-countries" aria-label="Countries with the most visitors"></ul>
-        <p class="vc-more" data-vc="more" hidden></p>
+        <div class="vc-pager" hidden>
+          <span data-vc="range" aria-live="polite"></span>
+          <button class="vc-turn" type="button" data-vc="prev" aria-label="Previous countries"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="vc-turn" type="button" data-vc="next" aria-label="Next countries"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
     </div>
     <div class="sr-only">
